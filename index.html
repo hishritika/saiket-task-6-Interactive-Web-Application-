@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACHIEVO - Premium Student Productivity Platform</title>
+    <meta name="description" content="Achieve More. Every Single Day. A startup-grade, gamified productivity workspace built for students.">
+    <link rel="shortcut icon" href="assets/logo.svg" type="image/svg+xml">
+    <!-- Google Fonts: Poppins & Space Grotesk for that Linear/SaaS premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" aria-label="Main Navigation">
+        <div class="navbar-container">
+            <!-- Left: Brand Logo -->
+            <div class="navbar-left">
+                <a href="#hero" class="logo-link">
+                    <!-- Inline SVG Logo (Combinations of A, Arrow, Checkmark, Lightning) -->
+                    <div class="logo-wrapper">
+                        <svg viewBox="0 0 100 100" class="logo-svg-inline">
+                            <defs>
+                                <linearGradient id="nav-logo-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#7C6CF6" />
+                                    <stop offset="100%" stop-color="#9B8CFF" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M 22,62 L 35,75 L 85,22" fill="none" stroke="url(#nav-logo-gradient)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.4" />
+                            <path d="M 50,10 L 78,76 L 62,76 L 54,55 L 46,55 L 38,76 L 15,76 L 32,54 L 35,42 Z" fill="url(#nav-logo-gradient)" />
+                            <path d="M 50,22 L 60,45 L 49,45 L 53,60 L 41,38 L 51,38 Z" fill="#FFFFFF" />
+                        </svg>
+                        <span class="logo-text">ACHIEVO</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Center: Navigation Links -->
+            <div class="navbar-center">
+                <ul class="nav-links">
+                    <li><a href="#dashboard" class="nav-item active">Dashboard</a></li>
+                    <li><a href="#tasks" class="nav-item">Tasks</a></li>
+                    <li><a href="#focus" class="nav-item">Focus</a></li>
+                    <li><a href="#analytics" class="nav-item">Analytics</a></li>
+                    <li><a href="#notes" class="nav-item">Notes</a></li>
+                </ul>
+            </div>
+
+            <!-- Right: Actions -->
+            <div class="navbar-right">
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+                    <i data-lucide="moon" class="theme-icon-dark"></i>
+                    <i data-lucide="sun" class="theme-icon-light" style="display: none;"></i>
+                </button>
+                <button id="launch-app-btn" class="btn btn-gradient btn-pill nav-launch-btn">
+                    Launch App <i data-lucide="arrow-right" class="btn-arrow"></i>
+                </button>
+                <button id="menu-toggle" class="menu-toggle-btn" aria-label="Toggle Navigation Menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="mobile-menu">
+            <ul class="mobile-nav-links">
+                <li><a href="#dashboard" class="mobile-nav-item">Dashboard</a></li>
+                <li><a href="#tasks" class="mobile-nav-item">Tasks</a></li>
+                <li><a href="#focus" class="mobile-nav-item">Focus</a></li>
+                <li><a href="#analytics" class="mobile-nav-item">Analytics</a></li>
+                <li><a href="#notes" class="mobile-nav-item">Notes</a></li>
+                <li class="mt-md">
+                    <button id="mobile-launch-btn" class="btn btn-gradient btn-pill w-full">Launch App →</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Workspace Container -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section" aria-labelledby="hero-title">
+            <div class="hero-text-content">
+                <div class="hero-badge-pill">
+                    <span class="badge-dot"></span> Powered by Students, For Students
+                </div>
+                <h1 id="hero-title" class="hero-title">Welcome Back, Achiever</h1>
+                <h2 class="hero-headline">Achieve More.<br>Every Single Day.</h2>
+                <p class="hero-subtitle">Organize tasks, stay focused, track progress, and reach your goals faster with a gamified productivity workspace.</p>
+                <div class="hero-actions">
+                    <button id="hero-get-started" class="btn btn-primary btn-lg">Get Started</button>
+                    <button id="hero-view-analytics" class="btn btn-outline btn-lg">View Analytics</button>
+                </div>
+            </div>
+            
+            <!-- Right side: Floating Productivity Widgets Panel -->
+            <div class="hero-widgets-container">
+                <!-- Floating Widget 1: Streak -->
+                <div class="floating-widget widget-streak">
+                    <div class="widget-icon-box fire-glow">🔥</div>
+                    <div class="widget-details">
+                        <span class="widget-label">Daily Streak</span>
+                        <span id="hero-streak-val" class="widget-value">7 Days</span>
+                    </div>
+                </div>
+
+                <!-- Floating Widget 2: Focus Hours -->
+                <div class="floating-widget widget-focus">
+                    <div class="widget-icon-box focus-glow">⚡</div>
+                    <div class="widget-details">
+                        <span class="widget-label">Focus Hours</span>
+                        <span id="hero-focus-val" class="widget-value">12.5 hrs</span>
+                    </div>
+                </div>
+
+                <!-- Floating Widget 3: Level Status -->
+                <div class="floating-widget widget-level">
+                    <div class="widget-icon-box level-glow">⭐</div>
+                    <div class="widget-details">
+                        <span class="widget-label">Current Level</span>
+                        <span id="hero-level-val" class="widget-value">Level 2</span>
+                    </div>
+                </div>
+
+                <!-- Floating Widget 4: Goal Ring -->
+                <div class="floating-widget widget-goal">
+                    <svg class="widget-ring-svg" viewBox="0 0 36 36">
+                        <path class="widget-ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path id="hero-goal-ring" class="widget-ring-fill" stroke-dasharray="80, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="widget-details">
+                        <span class="widget-label font-xs">Goal Progress</span>
+                        <span id="hero-progress-val" class="widget-value">80% Done</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics & Gamification Section -->
+        <section id="dashboard" class="stats-section" aria-label="Dashboard Overview">
+            <div class="stats-grid">
+                <!-- Total Tasks -->
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Total Tasks</span>
+                        <div class="stat-icon-wrapper primary-bg">
+                            <i data-lucide="list-todo" class="stat-icon"></i>
+                        </div>
+                    </div>
+                    <div id="stats-total-tasks" class="stat-value">0</div>
+                    <div class="stat-trend-footer"><span class="trend-up"><i data-lucide="trending-up" class="trend-arrow"></i> Active</span> entered</div>
+                </div>
+
+                <!-- Completed Tasks -->
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Completed Tasks</span>
+                        <div class="stat-icon-wrapper success-bg">
+                            <i data-lucide="check-circle" class="stat-icon"></i>
+                        </div>
+                    </div>
+                    <div id="stats-completed-tasks" class="stat-value">0</div>
+                    <div class="stat-trend-footer"><span class="trend-success"><i data-lucide="check" class="trend-arrow"></i> Completed</span> tasks</div>
+                </div>
+
+                <!-- Focus Sessions -->
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Focus Sessions</span>
+                        <div class="stat-icon-wrapper secondary-bg">
+                            <i data-lucide="hourglass" class="stat-icon"></i>
+                        </div>
+                    </div>
+                    <div id="stats-focus-sessions" class="stat-value">0</div>
+                    <div class="stat-trend-footer"><span class="trend-up"><i data-lucide="flame" class="trend-arrow"></i> Focus</span> sessions</div>
+                </div>
+
+                <!-- Productivity Score -->
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Productivity Score</span>
+                        <div class="stat-icon-wrapper secondary-bg" style="background-color: var(--warning-color);">
+                            <i data-lucide="zap" class="stat-icon"></i>
+                        </div>
+                    </div>
+                    <div id="stats-productivity" class="stat-value">0%</div>
+                    <div class="stat-trend-footer"><span class="trend-warn">Consistency</span> ratio</div>
+                </div>
+            </div>
+
+            <!-- Gamification Portal (Streak & XP Level Engine) -->
+            <div class="gamification-panel mt-lg">
+                <div class="gamification-header">
+                    <h2 class="gamification-title">
+                        <i data-lucide="sparkles" class="title-sparkle-icon"></i> Consistency & Level Center
+                    </h2>
+                    <div class="streak-badge-large">
+                        <span class="streak-fire-anim">🔥</span> <span id="streak-count-text">7 Day Streak</span>
+                    </div>
+                </div>
+                
+                <div class="gamification-body">
+                    <!-- XP Progress -->
+                    <div class="xp-progress-section">
+                        <div class="xp-details">
+                            <span class="level-indicator-badge" id="user-level-badge">Level 1: Beginner</span>
+                            <span class="xp-raw-text" id="xp-progress-text">100 / 200 XP</span>
+                        </div>
+                        <div class="xp-bar-outer">
+                            <div id="xp-bar-inner" class="xp-bar-inner" style="width: 50%;"></div>
+                        </div>
+                        <p class="xp-sub-tip">Earn +10 XP by completing tasks and +20 XP for every Focus Session completed.</p>
+                    </div>
+
+                    <!-- Achievements Badges Grid -->
+                    <div class="badges-showcase">
+                        <h3 class="badges-showcase-title">Unlocked Badges</h3>
+                        <div class="badges-grid">
+                            <!-- Badge 1: Task Crusher -->
+                            <div class="badge-item locked" id="badge-task-crusher" title="Complete 10 tasks">
+                                <div class="badge-icon-circle"><i data-lucide="award"></i></div>
+                                <span class="badge-name">Task Crusher</span>
+                            </div>
+                            <!-- Badge 2: Focus Champion -->
+                            <div class="badge-item locked" id="badge-focus-champion" title="Complete 3 Focus Sessions">
+                                <div class="badge-icon-circle"><i data-lucide="shield-check"></i></div>
+                                <span class="badge-name">Focus Champion</span>
+                            </div>
+                            <!-- Badge 3: Streak Master -->
+                            <div class="badge-item locked" id="badge-streak-master" title="Achieve a 3-day streak">
+                                <div class="badge-icon-circle"><i data-lucide="flame"></i></div>
+                                <span class="badge-name">Streak Master</span>
+                            </div>
+                            <!-- Badge 4: Goal Getter -->
+                            <div class="badge-item locked" id="badge-goal-getter" title="Reach daily task goal 3 times">
+                                <div class="badge-icon-circle"><i data-lucide="target"></i></div>
+                                <span class="badge-name">Goal Getter</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Workspace Grid -->
+        <div class="dashboard-grid">
+            
+            <!-- Left Workspace: Tasks & Goals -->
+            <div class="workspace-column flex-col gap-lg">
+                
+                <!-- Task Manager Section -->
+                <section id="tasks" class="dashboard-card task-manager-card" aria-labelledby="task-manager-title">
+                    <div class="card-header flex-between flex-wrap gap-md">
+                        <h2 id="task-manager-title" class="section-title">
+                            <i data-lucide="clipboard-list" class="header-icon"></i> Task Manager
+                        </h2>
+                        
+                        <!-- Search and Sorting Inputs -->
+                        <div class="task-controls-header">
+                            <div class="search-input-wrapper">
+                                <i data-lucide="search" class="search-icon"></i>
+                                <input type="text" id="task-search" placeholder="Search tasks..." class="task-search-bar" aria-label="Search tasks">
+                            </div>
+                            <div class="sort-select-wrapper">
+                                <select id="task-sort" class="task-sort-dropdown" aria-label="Sort tasks">
+                                    <option value="date-new">Newest First</option>
+                                    <option value="date-old">Oldest First</option>
+                                    <option value="priority-high">Priority: High ➔ Low</option>
+                                    <option value="priority-low">Priority: Low ➔ High</option>
+                                    <option value="name-asc">Alphabetical (A-Z)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Task creation form -->
+                    <form id="task-form" class="task-form">
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label for="task-name" class="form-label">Task Name</label>
+                                <input type="text" id="task-name" class="form-input" placeholder="e.g. Write Literature Review" required>
+                            </div>
+                        </div>
+                        <div class="form-row flex-wrap gap-md">
+                            <div class="form-group flex-1 min-w-150">
+                                <label for="task-category" class="form-label">Category</label>
+                                <select id="task-category" class="form-select">
+                                    <option value="Study">📚 Study</option>
+                                    <option value="Internship">💼 Internship</option>
+                                    <option value="Projects">🛠️ Projects</option>
+                                    <option value="Personal">🏠 Personal</option>
+                                    <option value="Health">🌱 Health</option>
+                                </select>
+                            </div>
+                            <div class="form-group flex-1 min-w-150">
+                                <label for="task-priority" class="form-label">Priority</label>
+                                <select id="task-priority" class="form-select">
+                                    <option value="High">🔴 High</option>
+                                    <option value="Medium" selected>🟡 Medium</option>
+                                    <option value="Low">🟢 Low</option>
+                                </select>
+                            </div>
+                            <div class="form-group flex-align-end">
+                                <button type="submit" class="btn btn-primary btn-full-height">Add Task</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Filter Bar -->
+                    <div class="task-filter-bar">
+                        <button class="filter-btn active" data-filter="all">All Tasks</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+
+                    <!-- Tasks List -->
+                    <div class="task-list-container">
+                        <div id="task-list-empty" class="list-empty-state">
+                            <!-- Custom SVG Clipboard Illustration for Empty State -->
+                            <svg viewBox="0 0 100 100" class="empty-illustration-svg" width="90" height="90">
+                                <rect x="30" y="20" width="40" height="60" rx="6" fill="none" stroke="var(--border-color)" stroke-width="3"/>
+                                <path d="M45,15 L55,15 A2,2 0 0,1 57,17 L57,23 A2,2 0 0,1 55,25 L45,25 A2,2 0 0,1 43,23 L43,17 A2,2 0 0,1 45,15 Z" fill="var(--border-color)"/>
+                                <line x1="42" y1="40" x2="58" y2="40" stroke="var(--border-color)" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="42" y1="50" x2="54" y2="50" stroke="var(--border-color)" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="48" cy="62" r="3" fill="var(--primary-color)"/>
+                                <circle cx="58" cy="62" r="3" fill="var(--secondary-color)"/>
+                            </svg>
+                            <p class="empty-state-text">No tasks found. Create one above to crush your goals!</p>
+                        </div>
+                        <ul id="task-list" class="task-list" aria-label="Tasks List">
+                            <!-- Populated Dynamically -->
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Daily Goal Tracker Section -->
+                <section class="dashboard-card goal-tracker-card" aria-labelledby="goal-tracker-title">
+                    <div class="card-header">
+                        <h2 id="goal-tracker-title" class="section-title">
+                            <i data-lucide="target" class="header-icon"></i> Daily Goal Tracker
+                        </h2>
+                    </div>
+                    <div class="goal-tracker-content">
+                        <div class="goal-input-wrapper">
+                            <label for="goal-target" class="form-label">Target Tasks Completed Today</label>
+                            <div class="goal-input-container">
+                                <input type="number" id="goal-target" class="form-input goal-input" min="1" max="50" value="5">
+                                <span class="goal-input-suffix">Tasks</span>
+                            </div>
+                        </div>
+                        
+                        <div class="goal-progress-wrapper">
+                            <div class="goal-progress-details">
+                                <span class="progress-label">Today's Goal Accomplishment</span>
+                                <span id="goal-progress-text" class="progress-value">0 / 5 Tasks Completed</span>
+                            </div>
+                            <div class="progress-bar-outer">
+                                <div id="goal-progress-bar" class="progress-bar-inner" style="width: 0%;"></div>
+                            </div>
+                            <p id="goal-congrats-msg" class="goal-congrats" style="display: none;">
+                                🎉 Daily Target Cleared! Level up your XP!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Workspace: Focus Timer & Analytics -->
+            <div class="workspace-column flex-col gap-lg">
+                
+                <!-- Pomodoro Focus Timer Section -->
+                <section id="focus" class="dashboard-card focus-timer-card" aria-labelledby="focus-timer-title">
+                    <div class="card-header">
+                        <h2 id="focus-timer-title" class="section-title">
+                            <i data-lucide="flame" class="header-icon" style="color: var(--danger-color);"></i> Focus Timer
+                        </h2>
+                        <div id="session-count" class="session-counter-badge">Sessions: 0</div>
+                    </div>
+                    
+                    <div class="timer-content">
+                        <!-- Large Circular Timer -->
+                        <div class="timer-circle-container">
+                            <svg class="timer-svg" viewBox="0 0 220 220">
+                                <circle class="timer-track" cx="110" cy="110" r="95"></circle>
+                                <circle id="timer-progress" class="timer-progress" cx="110" cy="110" r="95" stroke-dasharray="596.9" stroke-dashoffset="0"></circle>
+                            </svg>
+                            <div class="timer-text-container">
+                                <div id="timer-display" class="timer-digits">25:00</div>
+                                <div id="timer-status" class="timer-phase">Focus Time</div>
+                            </div>
+                        </div>
+
+                        <!-- Timer Setting Presets -->
+                        <div class="timer-presets">
+                            <button class="preset-btn active" data-minutes="25">25m</button>
+                            <button class="preset-btn" data-minutes="5">5m</button>
+                            <button class="preset-btn" data-minutes="15">15m</button>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="timer-controls">
+                            <button id="timer-start" class="btn btn-success btn-icon-round" aria-label="Start Timer">
+                                <i data-lucide="play"></i>
+                            </button>
+                            <button id="timer-pause" class="btn btn-warning btn-icon-round" aria-label="Pause Timer" style="display: none;">
+                                <i data-lucide="pause"></i>
+                            </button>
+                            <button id="timer-reset" class="btn btn-danger btn-icon-round" aria-label="Reset Timer">
+                                <i data-lucide="rotate-ccw"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Focus Stats Breakdown -->
+                        <div class="focus-timer-stats-breakdown w-full border-top pt-md mt-sm">
+                            <div class="focus-stats-grid">
+                                <div class="focus-stat-item">
+                                    <span class="focus-stat-label">Focus Today</span>
+                                    <span id="focus-time-today" class="focus-stat-val">0m</span>
+                                </div>
+                                <div class="focus-stat-item">
+                                    <span class="focus-stat-label">Goal Target</span>
+                                    <span class="focus-stat-val">4 Sessions</span>
+                                </div>
+                                <div class="focus-stat-item">
+                                    <span class="focus-stat-label">Weekly Hours</span>
+                                    <span id="focus-weekly-hours" class="focus-stat-val">0.0h</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Analytics Section -->
+                <section id="analytics" class="dashboard-card analytics-card" aria-labelledby="analytics-title">
+                    <div class="card-header">
+                        <h2 id="analytics-title" class="section-title">
+                            <i data-lucide="pie-chart" class="header-icon"></i> Task & Focus Analytics
+                        </h2>
+                    </div>
+                    <div class="analytics-content">
+                        <!-- Chart 1: Doughnut Task Completion -->
+                        <div class="chart-container">
+                            <canvas id="completion-doughnut-chart"></canvas>
+                        </div>
+                        
+                        <!-- Chart 2: Weekly Trends -->
+                        <div class="chart-container mt-md">
+                            <canvas id="weekly-trend-chart"></canvas>
+                        </div>
+
+                        <!-- Chart 3: Category Distribution -->
+                        <div class="chart-container mt-md">
+                            <canvas id="category-bar-chart"></canvas>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Quick Notes Section -->
+        <section id="notes" class="dashboard-card quick-notes-card mt-lg" aria-labelledby="notes-title">
+            <div class="card-header border-none flex-between flex-wrap gap-md">
+                <h2 id="notes-title" class="section-title">
+                    <i data-lucide="sticky-note" class="header-icon"></i> Quick Notes
+                </h2>
+                
+                <!-- Notes Search and Filter bar -->
+                <div class="notes-header-controls">
+                    <div class="search-input-wrapper notes-search-wrapper">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" id="note-search" class="note-search-bar" placeholder="Search notes..." aria-label="Search notes">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Add Note Form Layout -->
+            <form id="note-form" class="note-creation-panel">
+                <textarea id="note-input" class="note-textarea" placeholder="Capture your ideas, study notes, or thoughts here..." required></textarea>
+                <div class="note-form-footer flex-between">
+                    <!-- Color Picker Tags -->
+                    <div class="note-color-selectors">
+                        <button type="button" class="color-dot active" data-color="#FFFFFF" title="Default Color" style="background-color: var(--card-bg); border: 1px solid var(--border-color);"></button>
+                        <button type="button" class="color-dot" data-color="#FEE2E2" title="Soft Red" style="background-color: #FEE2E2;"></button>
+                        <button type="button" class="color-dot" data-color="#DBEAFE" title="Soft Blue" style="background-color: #DBEAFE;"></button>
+                        <button type="button" class="color-dot" data-color="#FEF3C7" title="Soft Yellow" style="background-color: #FEF3C7;"></button>
+                        <button type="button" class="color-dot" data-color="#D1FAE5" title="Soft Green" style="background-color: #D1FAE5;"></button>
+                        <button type="button" class="color-dot" data-color="#F3E8FF" title="Soft Purple" style="background-color: #F3E8FF;"></button>
+                    </div>
+                    
+                    <div class="note-form-actions">
+                        <!-- Pinned State Toggle Button -->
+                        <button type="button" id="note-pin-toggle" class="note-pin-toggle-btn" aria-label="Toggle Pin note">
+                            <i data-lucide="pin" class="pin-icon"></i> Pin Note
+                        </button>
+                        <button type="submit" class="btn btn-secondary">Add Note</button>
+                    </div>
+                </div>
+            </form>
+            
+            <!-- Notes Grid container -->
+            <div class="notes-grid-container mt-lg">
+                <div id="notes-empty" class="list-empty-state">
+                    <i data-lucide="edit-3" class="empty-icon"></i>
+                    <p>No notes written. Quick-capture your thoughts above!</p>
+                </div>
+                <div id="notes-grid" class="notes-grid">
+                    <!-- Dynamically Rendered Card-based note cards -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <svg viewBox="0 0 100 100" class="logo-svg-inline" style="width: 20px; height: 20px;">
+                    <path d="M 50,10 L 78,76 L 62,76 L 54,55 L 46,55 L 38,76 L 15,76 L 32,54 L 35,42 Z" fill="var(--primary-color)" />
+                    <path d="M 50,22 L 60,45 L 49,45 L 53,60 L 41,38 L 51,38 Z" fill="#FFFFFF" />
+                </svg>
+                ACHIEVO
+            </div>
+            <div class="footer-copy">
+                &copy; 2026 ACHIEVO. Achieve More. Every Single Day.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Level Up Modal / Celebration overlay -->
+    <div id="level-up-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-congrats-trophy">🏆</div>
+            <h2 class="modal-title">LEVEL UP!</h2>
+            <p id="level-up-text" class="modal-desc">You've reached Level 2!</p>
+            <p class="modal-subtext">Keep up the excellent consistency and focus.</p>
+            <button id="level-up-close" class="btn btn-primary btn-lg mt-md w-full">Awesome, let's go!</button>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="app.js"></script>
+    <script>
+        // Init Lucide
+        lucide.createIcons();
+    </script>
+</body>
+</html>
